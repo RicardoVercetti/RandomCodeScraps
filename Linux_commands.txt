@@ -730,6 +730,7 @@ LLC(low level code)
  - nm -D -C <file.so>                                                           # demangle C++ names
  - objdump -d <binfile.o>									# assembly code of binary
  - objdump -h <binfile.o>							# header of binary.(-p for object specific file header, -x for all headers)
+ - readelf -S <binfile.so>							# display information about elf files. shows global offset table section that are not elaborated by `objdump` 
  - xxd <filename>										# print the hex dump of the binary
 
 GNUtools
