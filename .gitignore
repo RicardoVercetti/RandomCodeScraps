@@ -55,3 +55,6 @@ Thumbs.db
 # zig files
 **/.zig-cache
 **/zig-out
+
+# any binary file
+**/bin

@@ -14,4 +14,4 @@ _start:
 
     mov eax, 1      ; sys_exit
     xor ebx, ebx
-    int 0x80
+    int 0x80        ; this is 32bit syscall convention
