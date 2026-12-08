@@ -89,7 +89,9 @@ ssh
 Tmux
 - tmux                                              # create session(Ctrl + B then press D to exit without closing the running program or exit to close)
 - tmux attach                                       # attach to a nameless session
-- tmux attach -t <session-name>                     # attached to named session  
+- tmux attach -t <session-name>                     # attached to named session
+- tmux kill-server                                  # stop all sessions/processes
+- tmux kill-server -a                               # stop all except the current session
 - tmux new -s <session-name>                        # create a named session
 - tmux ls                                           # list all sessions
 
@@ -110,7 +112,7 @@ General
  - nl									# number lines, used as `<command> | nl`
  - pwd																		# current working directory
  - sudo kill -9 <PID>
- - sudo netstat -tulnp | grep 22											# find the process running in port 22
+ - sudo netstat -tulnp | grep 22				 error that occures often, gotta have error message 							# find the process running in port 22
  - ss -tulnp								# t → TCP, u → UDP, l → listening, n → numeric(no DNS), p → process details(if process details not shown, try as sudo)
  - inxi -S																	# system info
  - less																		# some-command | less → gives walkable console outs
@@ -474,7 +476,7 @@ git commands
   - git rev-list --count HEAD                       # count the number of commits(can also use branch name)
   - git rev-list --left-right --count origin/main...main					# Compare Local and Remote Directly
   - git log main..origin/main --oneline										# if remote has new commits comparing local
-  - git log origin/main..main --oneline 			# local has no new compaing remote 
+  - git log origin/main..main --oneline 			# local has no new compaing remote. Both these commands list the commits inbetween always ascending and <left>(exclusive)..<right>(inclusive) by default. Use `--reverse` for decending and <left>^..<right> for including the left in the range
   - git pull origin <current-branch>										# pull only one branch changes
   - git pull --rebase														# puts the local commits on top of pulled remote commits
   - git rm -r --cached the/folder											# To remove the folder/file from tracking while keeping them locally
@@ -593,6 +595,7 @@ uv
  - uv venv --python x.xx									# create a env with specific python version
  - uv init
  - uv run python -c "import sys; print(sys.prefix)"		# prints the location of  python version used by uv in current run
+ - uv run tool <toolname> <command>                             # run any dev clis installed with UV
  
 npm
  - npm install -g typescript												# globally install tsc
